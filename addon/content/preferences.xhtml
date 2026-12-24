@@ -1,0 +1,89 @@
+<vbox id="abs-prefs"
+      xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+      xmlns:html="http://www.w3.org/1999/xhtml">
+
+  <html:div class="abs-section">
+    <html:h2 class="abs-section-title">PDF Extraction Engine</html:h2>
+    <html:p class="abs-description">
+      Choose how pages are extracted from the source PDF. External qpdf is used by default (faster and more memory-efficient for large or scanned books).
+    </html:p>
+
+    <radiogroup id="abs-engine-group" preference="extensions.advanced-booksection.engine">
+      <radio value="qpdf" label="qpdf (external, recommended for large or scanned books)"/>
+
+      <html:div id="abs-qpdf-options" class="abs-qpdf-block">
+        <html:label for="abs-qpdf-path" class="abs-description">
+          Custom path to qpdf (optional; leave blank to auto-detect from system PATH / common locations):
+        </html:label>
+        <html:div class="abs-field-row">
+          <html:input id="abs-qpdf-path"
+                      type="text"
+                      class="abs-input"
+                      placeholder="Auto-detect (PATH / Program Files)"
+                      preference="extensions.advanced-booksection.qpdfPath"/>
+          <button id="abs-qpdf-browse" label="Browse..."/>
+          <button id="abs-qpdf-test" label="Test qpdf"/>
+        </html:div>
+        <html:div id="abs-qpdf-status" class="abs-status abs-info"></html:div>
+
+        <checkbox id="abs-fallback-pdflib"
+                  label="Automatically fall back to bundled pdf-lib if qpdf is unavailable or fails"
+                  preference="extensions.advanced-booksection.fallbackToPdfLib"/>
+      </html:div>
+
+      <radio value="pdf-lib" label="pdf-lib (bundled in plugin, pure JavaScript, no external installation required)"/>
+    </radiogroup>
+
+    <checkbox id="abs-extract-pdf"
+              label="Automatically extract and attach the cropped PDF to the new book section"
+              preference="extensions.advanced-booksection.extractPdf"
+              style="margin-top: 8px;"/>
+  </html:div>
+
+  <html:div class="abs-section">
+    <html:h2 class="abs-section-title">Tags</html:h2>
+    <html:div class="abs-field-grid">
+      <html:label for="abs-parent-tag">Tag added to parent book:</html:label>
+      <html:input id="abs-parent-tag"
+                  type="text"
+                  class="abs-input"
+                  preference="extensions.advanced-booksection.parentTag"/>
+
+      <html:label for="abs-section-tag">Tag added to new book section:</html:label>
+      <html:input id="abs-section-tag"
+                  type="text"
+                  class="abs-input"
+                  preference="extensions.advanced-booksection.sectionTag"/>
+
+      <html:label for="abs-remove-tags">Tags removed from new section (comma-separated):</html:label>
+      <html:input id="abs-remove-tags"
+                  type="text"
+                  class="abs-input"
+                  preference="extensions.advanced-booksection.removeTags"/>
+    </html:div>
+  </html:div>
+
+  <html:div class="abs-section">
+    <html:h2 class="abs-section-title">Metadata &amp; Relations</html:h2>
+    <checkbox label="Convert chapter title to sentence case (e.g., from ALL CAPS)"
+              preference="extensions.advanced-booksection.sentenceCaseTitle"/>
+    <checkbox label="Clear citationKey field on the new book section"
+              preference="extensions.advanced-booksection.clearCitationKey"/>
+    <checkbox label="Add new book section to the parent book's collections"
+              preference="extensions.advanced-booksection.copyCollections"/>
+    <checkbox label="Link parent book and new book section as Related items"
+              preference="extensions.advanced-booksection.linkRelated"/>
+    <checkbox label="Convert parent book authors to Book Author (bookAuthor); editors are always kept as Editor"
+              preference="extensions.advanced-booksection.convertBookAuthors"/>
+  </html:div>
+
+  <html:div class="abs-section">
+    <html:h2 class="abs-section-title">Annotation Comment Format</html:h2>
+    <html:p class="abs-description">
+      The highlighted text is used as the chapter title. In the annotation comment, include one or more authors (separated by ;), book pages in square brackets (Arabic or Roman numerals), and optional real PDF pages in curly braces:
+    </html:p>
+    <html:div class="abs-syntax-hint">LastName01, FirstName01; LastName02, FirstName02 [12-35] {18-41}</html:div>
+    <html:div class="abs-syntax-hint" style="margin-top: 6px;">LastName, FirstName [xv-xx]{16-21}</html:div>
+  </html:div>
+
+</vbox>

@@ -1,0 +1,12 @@
+pref("extensions.advanced-booksection.engine", "qpdf");
+pref("extensions.advanced-booksection.qpdfPath", "");
+pref("extensions.advanced-booksection.fallbackToPdfLib", false);
+pref("extensions.advanced-booksection.parentTag", "BookChapter");
+pref("extensions.advanced-booksection.sectionTag", "Chapter");
+pref("extensions.advanced-booksection.removeTags", "BookChapter, fullText, Obsidian");
+pref("extensions.advanced-booksection.clearCitationKey", true);
+pref("extensions.advanced-booksection.copyCollections", true);
+pref("extensions.advanced-booksection.linkRelated", true);
+pref("extensions.advanced-booksection.convertBookAuthors", false);
+pref("extensions.advanced-booksection.sentenceCaseTitle", true);
+pref("extensions.advanced-booksection.extractPdf", true);

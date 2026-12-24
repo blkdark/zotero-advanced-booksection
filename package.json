@@ -1,0 +1,26 @@
+{
+  "name": "zotero-advanced-booksection",
+  "version": "1.1.0",
+  "description": "Zotero plugin to create book sections from PDF annotations with automatic page extraction via external qpdf or bundled pdf-lib.",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/blkdark/zotero-advanced-booksection.git"
+  },
+  "homepage": "https://github.com/blkdark/zotero-advanced-booksection",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:js": "node scripts/build.mjs --no-zip",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "jszip": "^3.10.1",
+    "typescript": "^5.8.2"
+  }
+}
