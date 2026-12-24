@@ -48,6 +48,52 @@ If `{...}` is omitted and `[...]` contains numeric pages, those pages are used f
 3. Click the gear icon → **Install Plugin From File...** and select the downloaded `.xpi`.
 4. Open **Settings → Advanced Book Section** to configure your PDF engine, tags, and metadata options.
 
+## Installing `qpdf` (Recommended)
+
+By default, this plugin uses **[qpdf](https://qpdf.sourceforge.io/)** (a fast, open-source C++ PDF processor) to extract pages — especially recommended for large or scanned books.
+
+- **Official website:** https://qpdf.sourceforge.io/
+- **Downloads & binaries:** https://github.com/qpdf/qpdf/releases
+- **Documentation:** https://qpdf.readthedocs.io/
+
+### Windows
+
+- Download the latest installer (`qpdf-*-msvc64.exe` or archive) from [qpdf/qpdf Releases](https://github.com/qpdf/qpdf/releases), **or** install via a package manager:
+  ```powershell
+  # WinGet
+  winget install --id=QPDF.QPDF -e
+
+  # Chocolatey
+  choco install qpdf
+
+  # Scoop
+  scoop install qpdf
+  ```
+- The plugin automatically detects `qpdf.exe` in `PATH` and common locations (such as `C:\Program Files\qpdf\bin\qpdf.exe`).
+
+### macOS
+
+```bash
+brew install qpdf
+```
+
+### Linux
+
+```bash
+# Debian / Ubuntu
+sudo apt install qpdf
+
+# Fedora
+sudo dnf install qpdf
+
+# Arch Linux
+sudo pacman -S qpdf
+```
+
+After installing `qpdf`, open **Settings → Advanced Book Section** in Zotero and click **Test qpdf** to verify detection. If `qpdf` is installed in a custom directory, select it using **Browse...**.
+
+> **No external installation needed?** You can switch the PDF extraction engine to the bundled **pdf-lib** engine (pure JavaScript) directly in **Settings → Advanced Book Section**, or enable it as an automatic fallback if `qpdf` is unavailable or fails.
+
 ## Updates
 
 Once v1.1.0+ is installed, Zotero automatically checks for updates via:
