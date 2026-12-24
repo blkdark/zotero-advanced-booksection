@@ -2,6 +2,12 @@
 
 A Zotero plugin (Zotero 7–10) that turns PDF annotations into **Book Section** items and automatically extracts the corresponding page range into a new attached PDF.
 
+## Video Tutorial
+
+[![Watch the video tutorial](assets/tutorial-preview.jpg)](https://github.com/blkdark/zotero-advanced-booksection/releases/download/v1.1.0/tutorial.mp4)
+
+▶️ **[Watch / Download `tutorial.mp4` (4m 56s, 1920×1020, 57 MB)](https://github.com/blkdark/zotero-advanced-booksection/releases/download/v1.1.0/tutorial.mp4)**
+
 ## Features
 
 - **Primary PDF engine — External `qpdf`:**
