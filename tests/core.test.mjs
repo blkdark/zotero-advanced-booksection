@@ -108,17 +108,68 @@ describe("parseAnnotationComment", () => {
     const res = parser.parseAnnotationComment("Autor, Test [I-XII, 1-5] {10-26}");
     assert.equal(res.bookPageRange, "I-XII,1-5");
     assert.equal(res.pdfPageRange, "10-26");
+    assert.equal(res.doi, null);
+  });
+
+  it("parses chapter DOI in parentheses after braces", () => {
+    const res = parser.parseAnnotationComment(
+      "Richerson, Peter J. [xv-xx]{16-21} (10.1093/oxfordhb/9780198869252.013.1)"
+    );
+    assert.equal(res.bookPageRange, "xv-xx");
+    assert.equal(res.pdfPageRange, "16-21");
+    assert.equal(res.doi, "10.1093/oxfordhb/9780198869252.013.1");
+    assert.deepEqual(res.authors, [
+      { creatorType: "author", firstName: "Peter J.", lastName: "Richerson", fieldMode: 0 },
+    ]);
+  });
+
+  it("normalizes doi URL/prefix and supports balanced parentheses inside legacy DOIs", () => {
+    const resUrl = parser.parseAnnotationComment(
+      "Smith, Jane [12-35]{18-41}(https://doi.org/10.1000/xyz123)"
+    );
+    assert.equal(resUrl.doi, "10.1000/xyz123");
+    assert.deepEqual(resUrl.authors, [
+      { creatorType: "author", firstName: "Jane", lastName: "Smith", fieldMode: 0 },
+    ]);
+
+    const resPrefix = parser.parseAnnotationComment(
+      "Smith, Jane [12-35] {18-41} (doi:10.1000/abc.456)"
+    );
+    assert.equal(resPrefix.doi, "10.1000/abc.456");
+
+    const resSici = parser.parseAnnotationComment(
+      "Doe, John [1-10] {5-14} (10.1002/(SICI)1097-4679(199911)55:11<1327::AID-JCLP3>3.0.CO;2-A)"
+    );
+    assert.equal(
+      resSici.doi,
+      "10.1002/(SICI)1097-4679(199911)55:11<1327::AID-JCLP3>3.0.CO;2-A"
+    );
+  });
+
+  it("does not mistake non-DOI parentheses for a DOI", () => {
+    const res = parser.parseAnnotationComment("World Health Organization (WHO) [12-20] {15-23}");
+    assert.equal(res.doi, null);
+    assert.deepEqual(res.authors, [
+      {
+        creatorType: "author",
+        firstName: "",
+        lastName: "World Health Organization (WHO)",
+        fieldMode: 1,
+      },
+    ]);
   });
 
   it("handles empty or null comments", () => {
     assert.deepEqual(parser.parseAnnotationComment(""), {
       bookPageRange: null,
       pdfPageRange: null,
+      doi: null,
       authors: [],
     });
     assert.deepEqual(parser.parseAnnotationComment(null), {
       bookPageRange: null,
       pdfPageRange: null,
+      doi: null,
       authors: [],
     });
   });

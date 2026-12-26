@@ -38,12 +38,13 @@ A Zotero plugin (Zotero 7–10) that turns PDF annotations into **Book Section**
 The highlighted annotation text is used as the chapter title. In the annotation comment, provide:
 
 ```text
-LastName01, FirstName01; LastName02, FirstName02 [12-35] {18-41}
+LastName01, FirstName01; LastName02, FirstName02 [12-35] {18-41} (10.1000/xyz123)
 ```
 
 - **Authors:** One author (`LastName, FirstName`), institutional author (`UNESCO`), or multiple authors separated by `;`.
 - **Book pages `[...]`:** Written to the `Pages` field. Supports Arabic digits, Roman numerals, and mixed lists (e.g., `[12-35]`, `[xv-xx]{16-21}`, `[I-XII, 1-5]`).
 - **PDF pages `{...}`:** Written to `Extra` as `PageExtract: [...]` and used to extract the actual pages from the PDF (e.g., `{18-41}`, `{7}`, `{10-15, 18}`, `{10-z}`).
+- **Chapter DOI `(...)` *(optional)*:** Placed after `{...}` (e.g., `(10.1093/oxfordhb/9780198869252.013.1)`, `(https://doi.org/10.1000/xyz123)`, or `(doi:10.1000/xyz123)`). Saves the normalized DOI into Zotero's `DOI` field, replacing any DOI inherited from the parent book. If omitted, the parent book's inherited DOI is kept.
 
 If `{...}` is omitted and `[...]` contains numeric pages, those pages are used for extraction. If `[...]` contains Roman numerals without `{...}`, the section is still created with the Roman page range and a warning is shown.
 

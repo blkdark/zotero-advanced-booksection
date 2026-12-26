@@ -17,6 +17,7 @@ const BOOK_TO_SECTION_FIELDS = [
   "publisher",
   "date",
   "ISBN",
+  "DOI",
   "language",
   "url",
   "accessDate",
@@ -210,7 +211,7 @@ export async function createBookSectionFromAnnotation(
   const sectionTitle = prefs.sentenceCaseTitle ? toSentenceCase(rawSectionTitle) : rawSectionTitle;
   section.setField("title", sectionTitle);
 
-  // Parse [bookPages], {pdfPages}, and author(s) from annotation comment
+  // Parse [bookPages], {pdfPages}, optional (doi), and author(s) from annotation comment
   const parsed = parseAnnotationComment(annotationItem.annotationComment);
 
   if (parsed.bookPageRange) {
@@ -220,6 +221,22 @@ export async function createBookSectionFromAnnotation(
   if (parsed.pdfPageRange) {
     const newLine = `PageExtract: [${parsed.pdfPageRange}]`;
     section.setField("extra", newLine);
+  }
+
+  // Replace inherited DOI only if the annotation comment explicitly provides (doi)
+  if (parsed.doi) {
+    if (isFieldValidForType("DOI", section.itemTypeID)) {
+      section.setField("DOI", parsed.doi);
+    } else {
+      const currentExtra = String(section.getField("extra") || "").trim();
+      const doiLine = `DOI: ${parsed.doi}`;
+      const updatedExtra = /^DOI:.*$/im.test(currentExtra)
+        ? currentExtra.replace(/^DOI:.*$/im, doiLine)
+        : currentExtra
+        ? `${currentExtra}\n${doiLine}`
+        : doiLine;
+      section.setField("extra", updatedExtra);
+    }
   }
 
   // Prepend chapter authors ahead of book editors/bookAuthors

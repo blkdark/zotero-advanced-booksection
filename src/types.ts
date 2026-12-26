@@ -22,6 +22,7 @@ export interface CreatorData {
 export interface ParsedAnnotationComment {
   bookPageRange: string | null;
   pdfPageRange: string | null;
+  doi: string | null;
   authors: CreatorData[];
 }
 

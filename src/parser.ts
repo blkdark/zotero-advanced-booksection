@@ -90,13 +90,65 @@ export function normalizePageRange(raw: string): string {
     .replace(/\s+/g, "");
 }
 
+const DOI_PREFIX_REGEX = /^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/i;
+
 /**
- * Parses an annotation comment into book pages, PDF extraction pages, and author(s).
+ * Normalizes a DOI string by stripping optional URL / "doi:" prefixes and whitespace.
+ */
+export function normalizeDoi(raw: string): string {
+  return raw.trim().replace(DOI_PREFIX_REGEX, "").trim();
+}
+
+/**
+ * Extracts a parenthesized DOI such as "(10.1000/xyz123)", "(https://doi.org/10.1000/xyz123)",
+ * or "(doi:10.1000/xyz123)", supporting balanced parentheses inside legacy DOIs (e.g. SICI).
+ * Returns the normalized DOI and the comment with that parenthesized segment removed.
+ */
+function extractParenthesizedDoi(text: string): { doi: string | null; remaining: string } {
+  const startRegex = /\(\s*(?:(?:https?:\/\/(?:dx\.)?doi\.org\/)|doi:\s*)?10\.\d{4,9}\//gi;
+  let match: RegExpExecArray | null;
+
+  while ((match = startRegex.exec(text)) !== null) {
+    const startIdx = match.index;
+    let depth = 0;
+    let endIdx = -1;
+
+    for (let i = startIdx; i < text.length; i++) {
+      const ch = text[i];
+      if (ch === "(") {
+        depth++;
+      } else if (ch === ")") {
+        depth--;
+        if (depth === 0) {
+          endIdx = i;
+          break;
+        }
+      }
+    }
+
+    if (endIdx !== -1) {
+      const inner = text.slice(startIdx + 1, endIdx).trim();
+      const normalized = normalizeDoi(inner);
+      if (/^10\.\d{4,9}\/\S+$/i.test(normalized)) {
+        const before = text.slice(0, startIdx).trimEnd();
+        const after = text.slice(endIdx + 1).trimStart();
+        const remaining = [before, after].filter((part) => part.length > 0).join(" ");
+        return { doi: normalized, remaining };
+      }
+    }
+  }
+
+  return { doi: null, remaining: text };
+}
+
+/**
+ * Parses an annotation comment into book pages, PDF extraction pages, optional chapter DOI, and author(s).
  *
  * Supported formats:
+ *   "LastName01, FirstName01; LastName02, FirstName02 [12-35] {18-41} (10.1000/xyz123)"
  *   "LastName01, FirstName01; LastName02, FirstName02 [12-35] {18-41}"
  *   "LastName, FirstName [12-35]"
- *   "LastName, FirstName [xv-xx]{16-21}"
+ *   "LastName, FirstName [xv-xx]{16-21} (10.1093/oxfordhb/9780198869252.013.1)"
  *   "LastName, FirstName {18-41}"
  *   "Organization [12]"
  */
@@ -104,6 +156,7 @@ export function parseAnnotationComment(rawComment: string | null | undefined): P
   const result: ParsedAnnotationComment = {
     bookPageRange: null,
     pdfPageRange: null,
+    doi: null,
     authors: [],
   };
 
@@ -113,21 +166,29 @@ export function parseAnnotationComment(rawComment: string | null | undefined): P
 
   let commentText = rawComment.trim();
 
-  // 1. Book pages [n-m] or [xv-xx]
+  // 1. Optional chapter DOI in parentheses (e.g. (10.1000/xyz123), usually after {...})
+  // Extract before page ranges / authors so it never leaks into creator names.
+  const doiExtracted = extractParenthesizedDoi(commentText);
+  if (doiExtracted.doi) {
+    result.doi = doiExtracted.doi;
+    commentText = doiExtracted.remaining.trim();
+  }
+
+  // 2. Book pages [n-m] or [xv-xx]
   const bookMatch = commentText.match(BOOK_PAGE_CAPTURE_REGEX);
   if (bookMatch) {
     result.bookPageRange = normalizePageRange(bookMatch[1]);
     commentText = commentText.replace(BOOK_PAGE_REGEX, "").trim();
   }
 
-  // 2. Real PDF pages {n-m} or {n}
+  // 3. Real PDF pages {n-m} or {n}
   const pdfMatch = commentText.match(PDF_PAGE_CAPTURE_REGEX);
   if (pdfMatch) {
     result.pdfPageRange = normalizePageRange(pdfMatch[1]);
     commentText = commentText.replace(PDF_PAGE_CAPTURE_REGEX, "").trim();
   }
 
-  // 3. Author(s) (supports single author or multiple separated by ";")
+  // 4. Author(s) (supports single author or multiple separated by ";")
   if (commentText) {
     const authorEntries = commentText
       .split(";")

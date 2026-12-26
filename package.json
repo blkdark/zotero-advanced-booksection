@@ -1,6 +1,6 @@
 {
   "name": "zotero-advanced-booksection",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Zotero plugin to create book sections from PDF annotations with automatic page extraction via external qpdf or bundled pdf-lib.",
   "private": true,
   "type": "module",
