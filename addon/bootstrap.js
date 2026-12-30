@@ -22,7 +22,17 @@ async function startup(data) {
 
   await Zotero.initializationPromise;
 
-  Services.scriptloader.loadSubScript(`${rootURI}content/scripts/plugin.js`, globalThis);
+  // Zotero 11 (Gecko 153) requires allowUnsafeURL for jar:file: URIs (Mozilla bug 1974213)
+  const pluginUrl = `${rootURI}content/scripts/plugin.js`;
+  if (typeof Services.scriptloader.loadSubScriptWithOptions === "function") {
+    Services.scriptloader.loadSubScriptWithOptions(pluginUrl, {
+      target: globalThis,
+      ignoreCache: true,
+      allowUnsafeURL: true,
+    });
+  } else {
+    Services.scriptloader.loadSubScript(pluginUrl, globalThis);
+  }
 
   if (Zotero.AdvancedBookSection) {
     await Zotero.AdvancedBookSection.startup({

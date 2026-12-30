@@ -1,6 +1,6 @@
 # Zotero Advanced Book Section
 
-A Zotero plugin (Zotero 7–10) that turns PDF annotations into **Book Section** items and automatically extracts the corresponding page range into a new attached PDF.
+A Zotero plugin (Zotero 7–11) that turns PDF annotations into **Book Section** items and automatically extracts the corresponding page range into a new attached PDF.
 
 ## Video Tutorial
 

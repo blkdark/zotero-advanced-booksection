@@ -296,7 +296,15 @@ function loadPdfLibEngine(rootURI: string): PdfLibEngineGlobal {
   const g = globalThis as Record<string, unknown>;
   if (!g.__ABS_PdfLibEngine) {
     const scriptUrl = `${rootURI}content/scripts/pdf-lib-engine.js`;
-    Services.scriptloader.loadSubScript(scriptUrl, g);
+    // Zotero 11 (Gecko 153) requires allowUnsafeURL for jar:file: URIs (Mozilla bug 1974213)
+    if (typeof Services.scriptloader.loadSubScriptWithOptions === "function") {
+      Services.scriptloader.loadSubScriptWithOptions(scriptUrl, {
+        target: g,
+        allowUnsafeURL: true,
+      });
+    } else {
+      Services.scriptloader.loadSubScript(scriptUrl, g);
+    }
   }
   const engine = g.__ABS_PdfLibEngine as PdfLibEngineGlobal | undefined;
   if (!engine || typeof engine.extractPagesFromBytes !== "function") {
