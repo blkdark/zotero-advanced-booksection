@@ -1,3 +1,4 @@
+import { parseExtraLines } from "./parser.js";
 import type { PdfEngine, PluginPrefs } from "./types.js";
 
 export const PLUGIN_ID = "advanced-booksection@local";
@@ -8,6 +9,7 @@ export const DEFAULT_PREFS = {
   qpdfPath: "",
   fallbackToPdfLib: false,
   parentTag: "BookChapter",
+  parentExtraLines: "",
   sectionTag: "Chapter",
   removeTags: "BookChapter, fullText, Obsidian",
   clearCitationKey: true,
@@ -52,6 +54,9 @@ export function getPrefs(): PluginPrefs {
     qpdfPath: String(getRawPref<string>("qpdfPath") || "").trim(),
     fallbackToPdfLib: Boolean(getRawPref<boolean>("fallbackToPdfLib")),
     parentTag: String(getRawPref<string>("parentTag") ?? DEFAULT_PREFS.parentTag).trim(),
+    parentExtraLines: parseExtraLines(
+      String(getRawPref<string>("parentExtraLines") ?? DEFAULT_PREFS.parentExtraLines)
+    ),
     sectionTag: String(getRawPref<string>("sectionTag") ?? DEFAULT_PREFS.sectionTag).trim(),
     removeTags: parseTagList(String(getRawPref<string>("removeTags") ?? DEFAULT_PREFS.removeTags)),
     clearCitationKey: Boolean(getRawPref<boolean>("clearCitationKey")),

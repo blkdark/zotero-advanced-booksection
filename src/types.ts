@@ -33,6 +33,7 @@ export interface PluginPrefs {
   qpdfPath: string;
   fallbackToPdfLib: boolean;
   parentTag: string;
+  parentExtraLines: string[];
   sectionTag: string;
   removeTags: string[];
   clearCitationKey: boolean;

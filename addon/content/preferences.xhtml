@@ -41,7 +41,7 @@
   </html:div>
 
   <html:div class="abs-section">
-    <html:h2 class="abs-section-title">Tags</html:h2>
+    <html:h2 class="abs-section-title">Tags &amp; Parent Book Extra</html:h2>
     <html:div class="abs-field-grid">
       <html:label for="abs-parent-tag">Tag added to parent book:</html:label>
       <html:input id="abs-parent-tag"
@@ -60,6 +60,16 @@
                   type="text"
                   class="abs-input"
                   preference="extensions.advanced-booksection.removeTags"/>
+    </html:div>
+
+    <html:div style="margin-top: 10px;">
+      <html:label for="abs-parent-extra" class="abs-description" style="display: block;">
+        Lines added to parent book's Extra field (one per line; not inherited by new book sections, duplicates skipped):
+      </html:label>
+      <html:textarea id="abs-parent-extra"
+                     class="abs-input abs-textarea"
+                     rows="3"
+                     placeholder="e.g. tex.keywords: bookchapter"/>
     </html:div>
   </html:div>
 

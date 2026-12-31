@@ -3,9 +3,9 @@
     "advanced-booksection@local": {
       "updates": [
         {
-          "version": "1.2.1",
-          "update_link": "https://github.com/blkdark/zotero-advanced-booksection/releases/download/v1.2.1/zotero-advanced-booksection-1.2.1.xpi",
-          "update_hash": "sha256:9b0ed563172fb086c2dca78e0a63a22235022911f45550d053edb4d644de954e",
+          "version": "1.2.2",
+          "update_link": "https://github.com/blkdark/zotero-advanced-booksection/releases/download/v1.2.2/zotero-advanced-booksection-1.2.2.xpi",
+          "update_hash": "sha256:9a3067ef3c7d455d35498e1fd2cbc93e73504f47bb0521700e19e25c970150f7",
           "applications": {
             "zotero": {
               "strict_min_version": "7.0",

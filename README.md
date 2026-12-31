@@ -26,7 +26,7 @@ A Zotero plugin (Zotero 7–11) that turns PDF annotations into **Book Section**
   - Chapter authors are always placed first, followed by book editors and other parent creators.
   - Optional conversion of parent `author` creators to `bookAuthor` (disabled by default; editors are always kept as `editor`).
   - Optional automatic **sentence case** conversion for chapter titles (enabled by default).
-  - Preserves parent collections, clears `citationKey`, manages tags, and links the book and section as **Related** items.
+  - Preserves parent collections, clears `citationKey`, manages tags, optionally appends custom lines to the parent book's `Extra` field (without inheriting them into new sections), and links the book and section as **Related** items.
 - **Native Zotero integration:**
   - Right-click context menu on annotations inside the **PDF Reader** sidebar/view.
   - Right-click context menu on annotations in the **main library list** (supports batch selection).

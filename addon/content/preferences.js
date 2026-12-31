@@ -7,6 +7,7 @@ var ABS_Preferences = {
   TEXT_PREFS: [
     { id: "abs-qpdf-path", key: "qpdfPath" },
     { id: "abs-parent-tag", key: "parentTag" },
+    { id: "abs-parent-extra", key: "parentExtraLines" },
     { id: "abs-section-tag", key: "sectionTag" },
     { id: "abs-remove-tags", key: "removeTags" },
   ],

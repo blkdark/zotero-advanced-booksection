@@ -1,5 +1,6 @@
 import {
   isNumericPdfRange,
+  mergeExtraLines,
   parseAnnotationComment,
   sanitizeFileName,
   toSentenceCase,
@@ -192,10 +193,26 @@ export async function createBookSectionFromAnnotation(
 
   const sourceAttachment = findSourcePdfAttachment(annotationItem, topItem);
 
-  // Tag parent book
+  // Update parent book (tag and optional Extra lines — never inherited by the new bookSection)
+  let parentChanged = false;
   if (prefs.parentTag) {
     await log("builder:tagParent");
-    topItem.addTag(prefs.parentTag);
+    if (topItem.addTag(prefs.parentTag)) {
+      parentChanged = true;
+    }
+  }
+
+  if (prefs.parentExtraLines.length > 0 && isFieldValidForType("extra", topItem.itemTypeID)) {
+    await log("builder:parentExtra");
+    const existingExtra = String(topItem.getField("extra") || "");
+    const mergedExtra = mergeExtraLines(existingExtra, prefs.parentExtraLines);
+    if (mergedExtra !== existingExtra) {
+      topItem.setField("extra", mergedExtra);
+      parentChanged = true;
+    }
+  }
+
+  if (parentChanged) {
     await topItem.saveTx();
   }
 

@@ -206,6 +206,32 @@ describe("toSentenceCase & isNumericPdfRange", () => {
   });
 });
 
+describe("parseExtraLines & mergeExtraLines", () => {
+  it("splits multi-line text, trims whitespace, skips blanks and duplicates", () => {
+    assert.deepEqual(
+      parser.parseExtraLines("  tex.keywords: bookchapter \r\n\n  Status: Split  \nStatus: Split\n"),
+      ["tex.keywords: bookchapter", "Status: Split"]
+    );
+    assert.deepEqual(parser.parseExtraLines("   \n\t  "), []);
+    assert.deepEqual(parser.parseExtraLines(null), []);
+  });
+
+  it("appends only missing lines to existing Extra content", () => {
+    assert.equal(
+      parser.mergeExtraLines("", ["line1", "line2"]),
+      "line1\nline2"
+    );
+    assert.equal(
+      parser.mergeExtraLines("Existing: value\nline1", ["line1", "line2"]),
+      "Existing: value\nline1\nline2"
+    );
+    assert.equal(
+      parser.mergeExtraLines("Existing: value\nline1", ["line1"]),
+      "Existing: value\nline1"
+    );
+  });
+});
+
 describe("sanitizeFileName", () => {
   it("strips illegal characters and trailing dots", () => {
     assert.equal(

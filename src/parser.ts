@@ -311,3 +311,53 @@ export function parsePageRangeToIndices(rangeExpr: string, totalPages: number): 
 
   return indices;
 }
+
+/**
+ * Splits a multi-line Extra text setting into trimmed non-empty lines (deduplicated).
+ */
+export function parseExtraLines(raw: string | null | undefined): string[] {
+  if (!raw || !raw.trim()) return [];
+  const seen = new Set<string>();
+  const lines: string[] = [];
+
+  for (const rawLine of raw.split(/\r?\n/)) {
+    const trimmed = rawLine.trim();
+    if (!trimmed || seen.has(trimmed)) continue;
+    seen.add(trimmed);
+    lines.push(trimmed);
+  }
+
+  return lines;
+}
+
+/**
+ * Appends any missing lines from `linesToAdd` to an existing Zotero Extra field value.
+ * Returns `existingExtra` unchanged when every line is already present.
+ */
+export function mergeExtraLines(
+  existingExtra: string | null | undefined,
+  linesToAdd: string[]
+): string {
+  const base = existingExtra ?? "";
+  const existingSet = new Set(
+    base
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter((line) => line.length > 0)
+  );
+
+  const missing: string[] = [];
+  for (const rawLine of linesToAdd) {
+    const trimmed = rawLine.trim();
+    if (!trimmed || existingSet.has(trimmed)) continue;
+    existingSet.add(trimmed);
+    missing.push(trimmed);
+  }
+
+  if (missing.length === 0) {
+    return base;
+  }
+
+  const trimmedBase = base.trimEnd();
+  return trimmedBase ? `${trimmedBase}\n${missing.join("\n")}` : missing.join("\n");
+}
